@@ -1,0 +1,11 @@
+requests
+gensim
+scikit-learn
+spacy
+os
+json
+argparse
+nltk
+re
+Counter
+string
