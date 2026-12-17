@@ -1,92 +1,69 @@
-# Alice's Adventures in Wonderland — Moteur NLP Bookworm
+# Alice-AI — Moteur NLP « Bookworm »
 
-Dans ce projet nous créons un moteur NLP (Natural Language Processing) léger qui crée des "fiches de livres" pour aider les éditeurs et les rédacteurs à analyser rapidement de grandes bibliothèques, sans avoir à lire les livres en entier. Pour faire fonctionner le tout il vous suffit de suivre etape par etape ce readme .
+Moteur de traitement automatique du langage (NLP) qui génère des **fiches de livres** pour aider les éditeurs et les rédacteurs à analyser rapidement de grandes bibliothèques, sans avoir à lire chaque livre en entier.
 
+À partir d'un simple identifiant de livre du catalogue Project Gutenberg, le moteur télécharge automatiquement le texte, le nettoie, puis en extrait automatiquement les informations utiles à sa classification.
+
+## Fonctionnalités
+
+| Commande | Ce qu'elle fait | Technique |
+|---|---|---|
+| `--lexdiv` | Mesure la richesse du vocabulaire | Diversité lexicale |
+| `--topics` | Identifie les grands thèmes du livre | Modélisation de sujets (LDA, Gensim) |
+| `--entities` | Extrait les personnages, lieux et organisations | Reconnaissance d'entités nommées (spaCy) |
+| `--summarize` | Produit un résumé automatique | Résumé extractif (LSA, Sumy) |
+| `--similar` | Trouve les 5 livres les plus proches | TF-IDF + similarité cosinus (scikit-learn) |
+| `--card` | Génère la fiche complète du livre | Combine toutes les analyses |
+
+Les textes téléchargés et nettoyés sont mis en cache pour accélérer les analyses suivantes.
+
+## Stack technique
+
+Python 3.12 · spaCy · Gensim · Sumy · NLTK · scikit-learn · Requests
 
 ## Installation
 
-**1. Cloner le dépôt**
 ```bash
-git clone <repo_url>
-cd <repo_name>
-```
-
-**2. Créer un environnement virtuel**
-```bash
+git clone https://github.com/PoulpeHumide/Alice-Ai.git
+cd Alice-Ai
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-**3. Installer les dépendances**
-```bash
 pip install -r requirements.txt
 python3 -m spacy download en_core_web_sm
 ```
 
 ## Utilisation
 
-
-**Télécharger un livre**
 ```bash
-python3 book_download.py --download <ID>
-```
+# Fiche complète du livre n°11 (Alice's Adventures in Wonderland)
+# Le livre est téléchargé automatiquement s'il n'est pas encore en cache
+python3 bookworm.py --card 11
 
-**Diversité lexicale**
-```bash
-python3 bookworm.py --lexdiv <ID>
-```
-
-**Modélisation de sujets**
-```bash
-python3 bookworm.py --topics <ID>
-```
-
-**Reconnaissance d'entités nommées**
-```bash
-python3 bookworm.py --entities <ID>
-```
-
-**Résumé du livre**
-```bash
-python3 bookworm.py --summarize <ID>
-```
-
-**Livres similaires**
-```bash
-python3 bookworm.py --similar <ID>
-```
-
-**Fiche complète du livre**
-```bash
-python3 bookworm.py --card <ID>
+# Ou lancer une analyse précise
+python3 bookworm.py --topics 11
+python3 bookworm.py --entities 11
+python3 bookworm.py --summarize 11
+python3 bookworm.py --similar 11
+python3 bookworm.py --lexdiv 11
 ```
 
 ## Structure du projet
 
-
 ```
 .
-├── books/
-|        └── livres téléchargés non nettoyés
-├── cache/  
-|        └── livres nettoyés et cache
-|
-├──source 
-|        └────── lexical.py 
-|            ├── lda.py 
-|            ├── entities.py 
-|            ├── summarize.py
-|            ├── card.py 
-|            ├── cache.py 
-|            └── book_download.py
-├─bookworm.py 
-├─readme.md
-└─requirements.txt
+├── bookworm.py          # Point d'entrée (interface en ligne de commande)
+├── requirements.txt
+└── source/
+    ├── book_download.py # Téléchargement, nettoyage et cache des livres
+    ├── lexical.py       # Diversité lexicale
+    ├── lda.py           # Modélisation de sujets
+    ├── entities.py      # Entités nommées
+    ├── summarize.py     # Résumé automatique
+    ├── simmilar.py      # Livres similaires
+    └── card.py          # Fiche complète
 ```
 
-## Exemple
+## Auteur
 
-```bash
-python3 book_download.py --download 11
-python3 bookworm.py --card 11
-```
+Sean Mesman — étudiant en 2e année à Epitech Toulouse (développement web, data et IA).
+Projet réalisé dans le cadre du Bachelor Epitech.
