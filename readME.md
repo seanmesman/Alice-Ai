@@ -24,7 +24,7 @@ Python 3.12 · spaCy · Gensim · Sumy · NLTK · scikit-learn · Requests
 ## Installation
 
 ```bash
-git clone https://github.com/PoulpeHumide/Alice-Ai.git
+git clone https://github.com/seanmesman/Alice-Ai.git
 cd Alice-Ai
 python3 -m venv .venv
 source .venv/bin/activate
