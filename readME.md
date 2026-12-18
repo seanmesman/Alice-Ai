@@ -1,27 +1,22 @@
-# Alice-AI — Moteur NLP « Bookworm »
+# Alice-AI (Bookworm)
 
-Moteur de traitement automatique du langage (NLP) qui génère des **fiches de livres** pour aider les éditeurs et les rédacteurs à analyser rapidement de grandes bibliothèques, sans avoir à lire chaque livre en entier.
+A command-line NLP engine that builds a "book card" from any Project Gutenberg book, so editors can sort and compare large libraries without reading every book.
 
-À partir d'un simple identifiant de livre du catalogue Project Gutenberg, le moteur télécharge automatiquement le texte, le nettoie, puis en extrait automatiquement les informations utiles à sa classification.
+## Features
 
-## Fonctionnalités
+- Downloads a book by its Gutenberg ID, strips the Gutenberg header and footer, splits it into chapters and caches every result
+- `--lexdiv`: lexical diversity (tokens, unique words, hapaxes, type-token ratio, mean word length)
+- `--topics`: main topic keywords per chapter with LDA (Gensim)
+- `--entities`: characters and places with named-entity recognition (spaCy `en_core_web_sm`)
+- `--summarize`: 5-sentence extractive summary (LSA, Sumy)
+- `--similar`: the 5 closest books from a reference set of 21 Gutenberg titles (TF-IDF + cosine similarity, scikit-learn)
+- `--card`: one JSON card combining lexical diversity, topics, entities and summary
 
-| Commande | Ce qu'elle fait | Technique |
-|---|---|---|
-| `--lexdiv` | Mesure la richesse du vocabulaire | Diversité lexicale |
-| `--topics` | Identifie les grands thèmes du livre | Modélisation de sujets (LDA, Gensim) |
-| `--entities` | Extrait les personnages, lieux et organisations | Reconnaissance d'entités nommées (spaCy) |
-| `--summarize` | Produit un résumé automatique | Résumé extractif (LSA, Sumy) |
-| `--similar` | Trouve les 5 livres les plus proches | TF-IDF + similarité cosinus (scikit-learn) |
-| `--card` | Génère la fiche complète du livre | Combine toutes les analyses |
-
-Les textes téléchargés et nettoyés sont mis en cache pour accélérer les analyses suivantes.
-
-## Stack technique
+## Tech stack
 
 Python 3.12 · spaCy · Gensim · Sumy · NLTK · scikit-learn · Requests
 
-## Installation
+## Run locally
 
 ```bash
 git clone https://github.com/seanmesman/Alice-Ai.git
@@ -30,40 +25,28 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python3 -m spacy download en_core_web_sm
-```
 
-## Utilisation
-
-```bash
-# Fiche complète du livre n°11 (Alice's Adventures in Wonderland)
-# Le livre est téléchargé automatiquement s'il n'est pas encore en cache
-python3 bookworm.py --card 11
-
-# Ou lancer une analyse précise
+python3 bookworm.py --card 11      # 11 = Alice's Adventures in Wonderland
 python3 bookworm.py --topics 11
-python3 bookworm.py --entities 11
-python3 bookworm.py --summarize 11
-python3 bookworm.py --similar 11
-python3 bookworm.py --lexdiv 11
+python3 bookworm.py --similar 11   # downloads the 21 reference books on first run
 ```
 
-## Structure du projet
+Results are printed as JSON. Downloaded books go to `books/`, cleaned texts and results to `cache/`.
+
+## Project structure
 
 ```
-.
-├── bookworm.py          # Point d'entrée (interface en ligne de commande)
-├── requirements.txt
-└── source/
-    ├── book_download.py # Téléchargement, nettoyage et cache des livres
-    ├── lexical.py       # Diversité lexicale
-    ├── lda.py           # Modélisation de sujets
-    ├── entities.py      # Entités nommées
-    ├── summarize.py     # Résumé automatique
-    ├── simmilar.py      # Livres similaires
-    └── card.py          # Fiche complète
+bookworm.py              # command-line entry point
+source/
+├── book_download.py     # download, cleaning, chapter split, cache
+├── lexical.py           # lexical diversity
+├── lda.py               # topic modelling
+├── entities.py          # named entities
+├── summarize.py         # summary
+├── simmilar.py          # similar books
+└── card.py              # full book card
 ```
 
-## Auteur
+## Context
 
-Sean Mesman — étudiant en 2e année à Epitech Toulouse (développement web, data et IA).
-Projet réalisé dans le cadre du Bachelor Epitech.
+Epitech school project.
