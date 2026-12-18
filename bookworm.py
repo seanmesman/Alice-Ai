@@ -45,6 +45,7 @@ def main():
         print(json.dumps(result, indent=2))
 
     elif args.summarize:
+        ensure_book_exists(args.summarize)
         result = summarizes(args.summarize)
         print(result)
 
@@ -58,6 +59,7 @@ def main():
         print(json.dumps(result, indent=2))
 
     elif args.card:
+        ensure_book_exists(args.card)
         result = card(args.card)
         print(json.dumps(result, indent=2))
 
